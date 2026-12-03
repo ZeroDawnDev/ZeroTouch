@@ -1,6 +1,5 @@
 "use client";
 
-import Globe from "../globe/Globe";
 import Reveal from "../layout/Reveal";
 import { motion } from "framer-motion";
 
@@ -196,7 +195,6 @@ export default function Hero() {
               max-w-[700px]
               "
             >
-              <Globe />
             </div>
           </div>
         </Reveal>
