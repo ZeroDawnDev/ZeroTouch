@@ -45,7 +45,10 @@ export default function Tech() {
   ];
 
   return (
-    <section className="relative z-10 px-6 pb-32">
+    <section
+  id="tech"
+  className="relative z-10 px-6 pb-32 scroll-mt-24"
+>
 
       <div className="w-full max-w-6xl mx-auto">
 

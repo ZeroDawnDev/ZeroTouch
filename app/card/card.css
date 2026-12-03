@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Montserrat:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap');
+/* =========================================
+   /card PAGE WRAPPER
+========================================= */
+
+.zd-card-page {
+  --zd-violet: #8576f2;
+  --zd-violet-bright: #a995ff;
+
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 32px 22px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #e8e7ed;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(77, 55, 150, .16), transparent 48%),
+    radial-gradient(ellipse at 10% 90%, rgba(35, 30, 65, .24), transparent 40%),
+    #08090c;
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.zd-card-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(130px);
+  z-index: -1;
+  pointer-events: none;
+}
+.zd-glow-one { background: rgba(94, 65, 190, .17); top: 8%; left: -180px; }
+.zd-glow-two { background: rgba(69, 77, 170, .12); bottom: -180px; right: -100px; }
+
+.zd-card-shell {
+  width: min(100%, 540px);
+  margin: 0 auto;
+}
+
+.zd-card-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 2px 18px;
+  color: #777783;
+  font: 10px 'Space Grotesk', sans-serif;
+  letter-spacing: .2em;
+}
+.zd-back-home { color: #a9a5b6; text-decoration: none; transition: color .2s; }
+.zd-back-home:hover { color: var(--zd-violet-bright); }
+
+.zd-card-note {
+  text-align: center;
+  margin-top: 27px;
+  color: #55535f;
+  font: 8px 'Space Grotesk', sans-serif;
+  letter-spacing: .3em;
+}
+
+/* =========================================
+   CARD (every size is in cqw = % of card width,
+   so the card scales perfectly at any width)
+========================================= */
+
+.zd-card-stage {
+  --zd-violet: #8576f2;
+  --zd-violet-bright: #a995ff;
+
+  width: 100%;
+  aspect-ratio: 85.6 / 53.98;      /* standard business-card shape */
+  perspective: 1800px;
+  container-type: inline-size;
+  cursor: grab;
+  touch-action: none;          /* drag rotates the card instead of scrolling */
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: 'Montserrat', 'DM Sans', Arial, sans-serif;
+}
+
+.zd-card-stage.is-dragging { cursor: grabbing; }
+
+.zd-card-rotator {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.zd-card-tilt { position: relative; }
+
+.zd-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3.2cqw;
+  border: 1px solid rgba(215, 210, 240, .24);
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(255,255,255,.04), transparent 40%),
+    linear-gradient(145deg, #101014 0%, #08080b 55%, #0c0c10 100%);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.6),
+    0 2.6cqw 6.5cqw rgba(0,0,0,.75),
+    0 0 8cqw rgba(125, 95, 255, .16),
+    inset 0 1px 0 rgba(255,255,255,.13),
+    inset 0 -1px 0 rgba(0,0,0,.85);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.zd-card-grain {
+  position: absolute;
+  inset: 0;
+  opacity: .10;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+
+.zd-front { transform: rotateY(0deg); }
+.zd-back  { transform: rotateY(180deg); }
+
+/* ---------- FRONT ---------- */
+
+.zd-front-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.zd-traces path { fill: none; stroke: #55536a; stroke-width: 1.2; opacity: .9; }
+.zd-traces path:nth-child(3n) { stroke: #7b6edb; }
+.zd-nodes circle { fill: #0b0c11; stroke: #7f72d8; stroke-width: 1.2; }
+.zd-panel-edge { fill: none; stroke: #8a7bff; stroke-width: 1.6; stroke-linejoin: round; }
+
+.zd-mark {
+  position: absolute;
+  left: 35.5%;
+  top: 24%;
+  width: 12.4cqw;
+  height: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 .5cqw .8cqw rgba(0,0,0,.8));
+}
+
+.zd-name,
+.zd-role,
+.zd-brandline {
+  position: absolute;
+  left: 0;
+  width: 71%;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.zd-name {
+  top: 55.5%;
+  font-weight: 300;
+  font-size: 4.5cqw;
+  letter-spacing: .15em;
+  color: #d9d9df;
+  text-shadow: 0 .3cqw 1cqw rgba(0,0,0,.9);
+}
+
+.zd-role {
+  top: 65.8%;
+  font-weight: 400;
+  font-size: 2.5cqw;
+  letter-spacing: .16em;
+  color: var(--zd-violet);
+}
+
+.zd-brandline {
+  top: 83.7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  font-weight: 400;
+  font-size: 2.55cqw;
+  letter-spacing: .26em;
+  color: #8f8e98;
+}
+
+.zd-brandline i {
+  display: block;
+  width: 7.5cqw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(149,129,255,.8));
+}
+.zd-brandline i:last-child { transform: rotate(180deg); }
+
+/* ---------- BACK ---------- */
+
+.zd-nfc-icon {
+  position: absolute;
+  left: 50%;
+  top: 25.5%;
+  transform: translate(-50%, -50%);
+  width: 7.4cqw;
+  height: auto;
+  stroke: #cfcdd6;
+  filter: drop-shadow(0 0 1.2cqw rgba(255,255,255,.16));
+}
+
+.zd-tap-title {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 40%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-weight: 300;
+  font-size: 2.7cqw;
+  letter-spacing: .3em;
+  padding-left: .3em;
+  color: #dcdae2;
+}
+
+.zd-light-line {
+  position: absolute;
+  left: 28%;
+  width: 44%;
+  top: 48%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(149,129,255,.3), rgba(149,129,255,.9), rgba(149,129,255,.3), transparent);
+}
+
+.zd-light-line span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  transform: translate(-50%, -50%);
+  background: #bcaeff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 .8cqw rgba(151,130,255,.9));
+}
+
+.zd-link-row {
+  position: absolute;
+  left: 6.5%;
+  width: 87%;
+  top: 59%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.zd-link-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2cqw;
+  color: #c4c2cc;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 1.95cqw;
+  letter-spacing: .12em;
+  transition: color .25s, transform .25s;
+}
+
+.zd-link-item:hover { color: var(--zd-violet-bright); transform: translateY(-.5cqw); }
+
+.zd-link-icon {
+  font-size: 5.6cqw;
+  color: #c9c7d1;
+  transition: filter .25s, color .25s;
+}
+
+.zd-link-item:hover .zd-link-icon {
+  color: var(--zd-violet-bright);
+  filter: drop-shadow(0 0 1cqw rgba(151,130,255,.7));
+}
+
+.zd-domain {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 87%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-weight: 400;
+  font-size: 3cqw;
+  letter-spacing: .14em;
+  color: var(--zd-violet);
+}
+
+/* =========================================
+   EMBEDDED CARD (Contact section, right corner)
+   Size: change --zd-card-scale (0.7 = ~380px, 1 = 540px)
+========================================= */
+
+.zd-card-embed {
+  --zd-card-scale: 0.7;
+
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 24px 22px 96px;
+  color: #e8e7ed;
+}
+
+/* definite width: the card's column in Contact has no width of its own */
+.zd-card-embed .zd-card-shell {
+  width: calc(540px * var(--zd-card-scale));
+  max-width: 100%;
+}
+
+.zd-card-corner .zd-card-embed { padding: 0; }
+
+@media (max-width: 640px) {
+  .zd-card-page { padding: 24px 15px; }
+  .zd-card-shell { width: 100%; }
+  .zd-card-embed { padding: 16px 15px 72px; }
+  .zd-card-embed .zd-card-shell { width: min(calc(100vw - 30px), calc(540px * var(--zd-card-scale))); }
+  .zd-card-topline { font-size: 8px; letter-spacing: .12em; margin-bottom: 15px; }
+  .zd-card-note { margin-top: 22px; font-size: 7px; letter-spacing: .2em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zd-link-item, .zd-link-icon { transition: none; }
+}

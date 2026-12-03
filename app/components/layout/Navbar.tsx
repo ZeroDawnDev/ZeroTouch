@@ -1,99 +1,116 @@
 "use client";
 
+import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function Navbar() {
   return (
     <nav
       className="
-      fixed
-      top-0
-      left-0
-      w-full
-      z-50
+        fixed
+        top-0
+        left-0
+        w-full
+        z-50
 
-      bg-black/20
-      backdrop-blur-xl
+        bg-black/20
+        backdrop-blur-xl
 
-      border-b
-      border-white/[0.04]
+        border-b
+        border-white/4
       "
     >
       <div
         className="
-        max-w-7xl
-        mx-auto
+          max-w-7xl
+          mx-auto
 
-        h-[88px]
+          h-22
 
-        px-8
+          px-8
 
-        flex
-        items-center
-        justify-between
+          flex
+          items-center
+          justify-between
         "
       >
         {/* LOGO */}
 
-        <motion.a
-          href="/"
-          whileHover={{ scale: 1.03 }}
-          className="flex items-center"
-        >
-          <img
-            src="/logo.png"
-            alt="ZERODAWNDEV"
-            className="
-            h-[90px]
-            lg:h-[110px]
+        <Link href="/" className="flex items-center">
+          <motion.div whileHover={{ scale: 1.03 }}>
+            <Image
+              src="/logo.png"
+              alt="ZERODAWNDEV"
+              width={220}
+              height={110}
+              priority
+              className="
+                h-22.5
+                lg:h-27.5
 
-            w-auto
+                w-auto
 
-            object-contain
+                object-contain
 
-            opacity-95
+                opacity-95
+                hover:opacity-100
 
-            hover:opacity-100
-
-            transition
-            "
-          />
-        </motion.a>
+                transition
+              "
+            />
+          </motion.div>
+        </Link>
 
         {/* MENU */}
 
         <div
           className="
-          hidden
-          lg:flex
+            hidden
+            lg:flex
 
-          gap-14
+            gap-14
 
-          text-sm
-          tracking-wide
+            text-sm
+            tracking-wide
 
-          text-white/70
+            text-white/70
           "
         >
-          <a href="/#home" className="hover:text-purple-400 transition">
+          <Link
+            href="/#home"
+            className="hover:text-purple-400 transition"
+          >
             HOME
-          </a>
+          </Link>
 
-          <a href="/#about" className="hover:text-purple-400 transition">
+          <Link
+            href="/#about"
+            className="hover:text-purple-400 transition"
+          >
             ABOUT
-          </a>
+          </Link>
 
-          <a href="/#projects" className="hover:text-purple-400 transition">
+          <Link
+            href="/#projects"
+            className="hover:text-purple-400 transition"
+          >
             PROJECTS
-          </a>
+          </Link>
 
-          <a href="/#tech" className="hover:text-purple-400 transition">
+          <Link
+            href="/#tech"
+            className="hover:text-purple-400 transition"
+          >
             TECH
-          </a>
+          </Link>
 
-          <a href="/#contact" className="hover:text-purple-400 transition">
+          <Link
+            href="/#contact"
+            className="hover:text-purple-400 transition"
+          >
             CONTACT
-          </a>
+          </Link>
         </div>
 
         {/* RESUME BUTTON */}
@@ -102,61 +119,61 @@ export default function Navbar() {
           href="/resume.pdf"
           download
           className="
-          relative
-          overflow-hidden
+            relative
+            overflow-hidden
 
-          hidden
-          lg:flex
+            hidden
+            lg:flex
 
-          px-7
-          py-3
+            px-7
+            py-3
 
-          rounded-2xl
+            rounded-2xl
 
-          border
-          border-purple-500/20
+            border
+            border-purple-500/20
 
-          bg-purple-500/[0.04]
+            bg-purple-500/4
 
-          transition-all
-          duration-500
+            transition-all
+            duration-500
 
-          hover:shadow-[0_0_45px_rgba(192,132,252,0.85)]
+            hover:shadow-[0_0_45px_rgba(192,132,252,0.85)]
 
-          before:content-['']
-          before:absolute
+            before:content-['']
+            before:absolute
 
-          before:left-0
-          before:top-0
+            before:left-0
+            before:top-0
 
-          before:h-full
-          before:w-0
+            before:h-full
+            before:w-0
 
-          hover:before:w-full
+            hover:before:w-full
 
-          before:transition-all
-          before:duration-500
+            before:transition-all
+            before:duration-500
 
-          before:bg-gradient-to-r
-          before:from-purple-500
-          before:via-purple-400
-          before:to-purple-500
+            before:bg-linear-to-r
+            before:from-purple-500
+            before:via-purple-400
+            before:to-purple-500
 
-          before:opacity-90
+            before:opacity-90
 
-          before:blur-[14px]
-          before:animate-pulse
+            before:blur-[14px]
+            before:animate-pulse
 
-          before:rounded-2xl
+            before:rounded-2xl
           "
         >
           <span
             className="
-            relative
-            z-10
+              relative
+              z-10
 
-            tracking-wide
-            font-medium
+              tracking-wide
+              font-medium
             "
           >
             GET RESUME →

@@ -1,10 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Reveal from "../layout/Reveal";
 
 export default function AboutSection() {
   return (
-    <section className="relative z-10 px-6 py-32">
+    <section
+      id="about"
+      className="relative z-10 px-6 py-32 scroll-mt-24"
+    >
       <div className="max-w-7xl mx-auto">
 
         {/* HEADER */}
@@ -30,8 +34,8 @@ export default function AboutSection() {
             </h4>
 
             <p className="text-gray-400 leading-relaxed">
-              I'm Allen Adhvaith, an AI researcher and software engineer currently
-              pursuing a Master's degree in Artificial Intelligence in Kyoto, Japan.
+              I&apos;m Allen Adhvaith, an AI researcher and software engineer currently
+              pursuing a Master&apos;s degree in Artificial Intelligence in Kyoto, Japan.
             </p>
 
             <p className="text-gray-400 leading-relaxed mt-5">
@@ -52,7 +56,7 @@ export default function AboutSection() {
               relative
               rounded-2xl
               border border-purple-500/10
-              bg-white/[0.02]
+              bg-white/2
               backdrop-blur-xl
               p-6
               overflow-hidden
@@ -109,22 +113,24 @@ export default function AboutSection() {
 
               </div>
 
-              {/* PROFILE IMAGE (TOP RIGHT FLOAT) */}
+              {/* PROFILE IMAGE */}
               <div className="absolute top-6 right-6">
 
                 <div className="relative">
 
-                  {/* glow */}
+                  {/* GLOW */}
                   <div className="absolute inset-0 bg-purple-500/25 blur-2xl rounded-full scale-110" />
 
-                  {/* ring */}
-                  <div className="relative w-40 h-40 rounded-full p-[2px] bg-purple-500/20">
+                  {/* RING */}
+                  <div className="relative w-40 h-40 rounded-full p-0.5 bg-purple-500/20">
 
-                    <div className="w-full h-full rounded-full overflow-hidden bg-white/[0.03]">
-                      <img
+                    <div className="relative w-full h-full rounded-full overflow-hidden bg-white/3">
+                      <Image
                         src="/profile/profile.jpg"
                         alt="Allen Adhvaith"
-                        className="w-full h-full object-cover"
+                        fill
+                        sizes="160px"
+                        className="object-cover"
                       />
                     </div>
 
@@ -148,7 +154,7 @@ export default function AboutSection() {
 
           <div className="grid md:grid-cols-2 gap-6">
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <div className="rounded-2xl border border-white/10 bg-white/2 p-6">
               <div className="text-purple-300 text-sm">2020 — 2024</div>
               <h5 className="text-white text-xl mt-3">
                 B.Tech Computer Science & Engineering
@@ -158,10 +164,10 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <div className="rounded-2xl border border-white/10 bg-white/2 p-6">
               <div className="text-purple-300 text-sm">2025 — Present</div>
               <h5 className="text-white text-xl mt-3">
-                Master's in Artificial Intelligence
+                Master&apos;s in Artificial Intelligence
               </h5>
               <p className="text-gray-400 mt-3">
                 Kyoto College of Graduate Studies for Informatics, Kyoto, Japan
@@ -194,7 +200,7 @@ export default function AboutSection() {
             ].map((item) => (
               <div
                 key={item}
-                className="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] text-gray-300 text-sm"
+                className="px-4 py-2 rounded-full border border-white/10 bg-white/3 text-gray-300 text-sm"
               >
                 {item}
               </div>
@@ -273,7 +279,7 @@ export default function AboutSection() {
             ].map((item) => (
               <div
                 key={item}
-                className="rounded-2xl border border-white/10 p-6 bg-white/[0.02]"
+                className="rounded-2xl border border-white/10 p-6 bg-white/2"
               >
                 <div className="text-white">{item}</div>
               </div>
